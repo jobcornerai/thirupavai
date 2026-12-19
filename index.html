@@ -225,8 +225,8 @@ async function startVAD(){
       if(rms>0.045){ if(!voiceStart)voiceStart=now; lastVoice=now; micStatus.textContent='🎤 వింటున్నాను…';
         if(lastVadTick&&idx>=0){sungFloat=Math.min(allLines[idx].querySelectorAll('.w').length,sungFloat+(now-lastVadTick)/1000*2.1);paintWords(Math.floor(sungFloat));}
       }
-      lastVadTick=now;
       else if(voiceStart&&now-lastVoice>1500&&now-voiceStart>2200){ voiceStart=0; advance(); }
+      lastVadTick=now;
     },120);
   }catch(e){ if(!recogOK) micStatus.textContent='🎤 మైక్ అనుమతి ఇవ్వండి — లేదా ⏭ నొక్కండి'; }
 }
