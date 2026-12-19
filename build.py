@@ -27,7 +27,7 @@ def parse(fname):
         return []
     sections, cur, grp = [], None, None
     for line in p.read_text(encoding="utf-8").splitlines():
-        if line.startswith("##"):
+        if line.startswith("##") and not line.startswith("###"):
             parts = line[2:].split("|")
             cur = {"id": parts[0], "chip": parts[1] if len(parts) > 2 else parts[1],
                    "title": parts[2] if len(parts) > 2 else parts[1], "groups": []}
