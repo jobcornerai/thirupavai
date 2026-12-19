@@ -75,6 +75,9 @@ footer{text-align:center;color:var(--muted);font-size:.88rem;padding:0 1.2rem 2r
   background:transparent;color:#ffeecb;padding:.45rem .8rem;font-weight:600;font-size:.92rem;white-space:nowrap;height:44px}
 .ctl-row button:active{transform:scale(.97)}
 #playBtn{background:var(--gold);color:#3a0a0f;border-color:var(--gold);font-size:1.02rem;font-weight:800;width:100%}
+.speed{display:flex;align-items:center;gap:.45rem;color:#ffe9b8;font-weight:700;font-size:.9rem;white-space:nowrap}
+.speed input{width:110px;accent-color:var(--gold)}
+#speedVal{min-width:2.6em;text-align:left}
 .mic{display:flex;align-items:center;gap:.5rem;font-size:.88rem;color:#f3dca6;min-width:0;white-space:nowrap;overflow:hidden}
 .mic i{flex:0 0 auto;width:11px;height:11px;border-radius:50%;background:#8a6a55}
 body.listening .mic i{background:#e5484d;box-shadow:0 0 0 0 rgba(229,72,77,.6);animation:pulse 1.4s infinite}
@@ -103,7 +106,7 @@ body.listening .mic i{background:#e5484d;box-shadow:0 0 0 0 rgba(229,72,77,.6);a
     <button id="nextBtn" type="button" aria-label="Next line">⏭</button>
   </div>
   <div class="ctl-row2">
-    <span class="mic"><i></i><span id="micStatus">🎤 మీ గొంతు వింటూ కదులుతుంది</span></span>
+    <span class="speed"><label for="speed">వేగం</label><input id="speed" type="range" min="5" max="20" step="1" value="10" aria-label="Speed"><span id="speedVal">1.0×</span></span>
     <button id="fontBtn" type="button" aria-label="Bigger text">అ+</button>
     <button id="shareBtn" type="button">↗ పంచుకోండి</button>
   </div>
@@ -193,6 +196,7 @@ function show(i,scroll=true){
     prog.style.width=((i+1)/allLines.length*100)+'%';
     if(scroll) el.scrollIntoView({behavior:'smooth',block:'center'});
   }
+  if(playing) scheduleLine();
 }
 function advance(){
   if(!playing||advanceLock) return;
@@ -200,55 +204,33 @@ function advance(){
   setTimeout(()=>{
     if(idx+1<allLines.length){show(idx+1);}
     else stop(true);
-  },350);
+  },250);
 }
-function startRecognition(){
-  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-  if(!SR){recogOK=false;return;}
-  try{
-    recog=new SR(); recog.lang='te-IN'; recog.continuous=true; recog.interimResults=true;
-    recog.onresult=e=>{
-      recogOK=true;
-      let txt='';
-      for(let k=e.resultIndex;k<e.results.length;k++) txt+=e.results[k][0].transcript+' ';
-      heard=(heard+' '+txt).slice(-600);
-      micStatus.textContent='🎤 వింటున్నాను…';
-      paintFromHeard(); if(idx>=0&&lineDone(heard,allLines[idx].dataset.text)) advance();
-    };
-    recog.onerror=e=>{ if(e.error==='not-allowed'||e.error==='service-not-allowed'){recogOK=false;micStatus.textContent='🎤 మైక్ అనుమతి ఇవ్వండి';} };
-    recog.onend=()=>{ if(playing&&recog){try{recog.start();}catch(e){}} };
-    recog.start(); recogOK=true;
-  }catch(e){recogOK=false;}
+let speed=1, lineTimer=null, lineStart=0, lineDur=3000, elapsedBefore=0;
+const speedEl=document.getElementById('speed'), speedVal=document.getElementById('speedVal');
+function lineDurationMs(){
+  const words=allLines[idx]?allLines[idx].querySelectorAll('.w').length:5;
+  return Math.min(6500,Math.max(2400,1600+words*420))/speed;
 }
-async function startVAD(){
-  try{
-    micStream=await navigator.mediaDevices.getUserMedia({audio:true});
-    audioCtx=new (window.AudioContext||window.webkitAudioContext)();
-    const src=audioCtx.createMediaStreamSource(micStream);
-    analyser=audioCtx.createAnalyser(); analyser.fftSize=512; src.connect(analyser);
-    const buf=new Uint8Array(analyser.fftSize);
-    vadTimer=setInterval(()=>{
-      if(!playing||recogOK&&heard) return;
-      analyser.getByteTimeDomainData(buf);
-      let sum=0; for(const v of buf){const d=(v-128)/128;sum+=d*d;}
-      const rms=Math.sqrt(sum/buf.length), now=Date.now();
-      if(rms>0.045){ if(!voiceStart)voiceStart=now; lastVoice=now; micStatus.textContent='🎤 వింటున్నాను…';
-        if(lastVadTick&&idx>=0){sungFloat=Math.min(allLines[idx].querySelectorAll('.w').length,sungFloat+(now-lastVadTick)/1000*2.1);paintWords(Math.floor(sungFloat));}
-      }
-      else if(voiceStart&&now-lastVoice>1500&&now-voiceStart>2200){ voiceStart=0; advance(); }
-      lastVadTick=now;
-    },120);
-  }catch(e){ if(!recogOK) micStatus.textContent='🎤 మైక్ అనుమతి ఇవ్వండి — లేదా ⏭ నొక్కండి'; }
+function scheduleLine(keepProgress=false){
+  clearInterval(lineTimer);
+  if(!playing||idx<0) return;
+  const frac=keepProgress&&lineDur?Math.min(1,(elapsedBefore+Date.now()-lineStart)/lineDur):0;
+  lineDur=lineDurationMs(); elapsedBefore=frac*lineDur; lineStart=Date.now();
+  const words=allLines[idx].querySelectorAll('.w').length;
+  lineTimer=setInterval(()=>{
+    if(!playing){clearInterval(lineTimer);return;}
+    const p=(elapsedBefore+Date.now()-lineStart)/lineDur;
+    sungFloat=Math.min(words,p*words); paintWords(Math.floor(sungFloat));
+    if(p>=1){clearInterval(lineTimer);advance();}
+  },80);
 }
-function startListening(){document.body.classList.add('listening');micStatus.textContent='🎤 వింటున్నాను… పాడండి';startRecognition();startVAD();}
-function stopListening(){
-  document.body.classList.remove('listening');
-  if(recog){const r=recog;recog=null;try{r.onend=null;r.stop();}catch(e){}}
-  clearInterval(vadTimer);
-  if(micStream){micStream.getTracks().forEach(t=>t.stop());micStream=null;}
-  if(audioCtx){audioCtx.close().catch(()=>{});audioCtx=null;}
-  micStatus.textContent='🎤 మీ గొంతు వింటూ కదులుతుంది';
-}
+speedEl.addEventListener('input',()=>{
+  speed=speedEl.value/10; speedVal.textContent=speed.toFixed(1)+'×';
+  if(playing) scheduleLine(true);
+});
+function startListening(){scheduleLine();}
+function stopListening(){clearInterval(lineTimer);}
 function startAt(i){document.body.classList.add('singing');playing=true;playBtn.textContent='⏸ ఆపండి';keepAwake();show(i);startListening();}
 function stop(finished=false){playing=false;stopListening();playBtn.textContent=finished?'↺ మళ్లీ పాడండి':'▶ పాడండి';
   if(finished){nowEl.textContent='ఆండాళ్ తిరువడిగళే శరణం ॥ 🙏';}
