@@ -76,7 +76,8 @@ footer{text-align:center;color:var(--muted);font-size:.88rem;padding:0 1.2rem 2r
 .ctl-row button:active{transform:scale(.97)}
 #playBtn{background:var(--gold);color:#3a0a0f;border-color:var(--gold);font-size:1.02rem;font-weight:800;width:100%}
 .speed{display:flex;align-items:center;gap:.45rem;color:#ffe9b8;font-weight:700;font-size:.9rem;white-space:nowrap}
-.speed input{width:110px;accent-color:var(--gold)}
+.speed input{width:64px;accent-color:var(--gold)}
+.speed button{width:34px;height:34px;padding:0;font-size:1.15rem;line-height:1;border-radius:10px}
 #speedVal{min-width:2.6em;text-align:left}
 .mic{display:flex;align-items:center;gap:.5rem;font-size:.88rem;color:#f3dca6;min-width:0;white-space:nowrap;overflow:hidden}
 .mic i{flex:0 0 auto;width:11px;height:11px;border-radius:50%;background:#8a6a55}
@@ -106,7 +107,7 @@ body.listening .mic i{background:#e5484d;box-shadow:0 0 0 0 rgba(229,72,77,.6);a
     <button id="nextBtn" type="button" aria-label="Next line">⏭</button>
   </div>
   <div class="ctl-row2">
-    <span class="speed"><label for="speed">వేగం</label><input id="speed" type="range" min="5" max="20" step="1" value="10" aria-label="Speed"><span id="speedVal">1.0×</span></span>
+    <span class="speed"><label for="speed">వేగం</label><button id="speedMinus" type="button" aria-label="Slower">−</button><input id="speed" type="range" min="5" max="40" step="1" value="10" aria-label="Speed"><button id="speedPlus" type="button" aria-label="Faster">+</button><span id="speedVal">1.0×</span></span>
     <button id="fontBtn" type="button" aria-label="Bigger text">అ+</button>
     <button id="shareBtn" type="button">↗ పంచుకోండి</button>
   </div>
@@ -229,6 +230,9 @@ speedEl.addEventListener('input',()=>{
   speed=speedEl.value/10; speedVal.textContent=speed.toFixed(1)+'×';
   if(playing) scheduleLine(true);
 });
+function bumpSpeed(d){speedEl.value=Math.min(40,Math.max(5,+speedEl.value+d));speedEl.dispatchEvent(new Event('input'));}
+document.getElementById('speedMinus').addEventListener('click',()=>bumpSpeed(-2));
+document.getElementById('speedPlus').addEventListener('click',()=>bumpSpeed(2));
 function startListening(){scheduleLine();}
 function stopListening(){clearInterval(lineTimer);}
 function startAt(i){document.body.classList.add('singing');playing=true;playBtn.textContent='⏸ ఆపండి';keepAwake();show(i);startListening();}
