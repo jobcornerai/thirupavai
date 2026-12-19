@@ -64,7 +64,7 @@ for s in names:
     print(s["id"], len(lines))
 
 extra = parse("extra-sections.txt")
-order = ["24", "krishna108", "goda108", "guruparampara", "palliyezhuchi",
+order = ["24", "krishna108", "goda108", "goda-mangalashasanam", "guruparampara", "palliyezhuchi",
          "thiruppavai", "sattumurai", "chatushloki", "ranganatha"]
 by_id = {s["id"]: s for s in names + extra}
 by_id["thiruppavai"] = {
