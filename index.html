@@ -54,6 +54,10 @@ body.singing .line{opacity:.42}
 body.singing .line.done{opacity:.75}
 body.singing .line.active{opacity:1;background:linear-gradient(90deg,#fbe9bd,#fdf6e0);color:var(--maroon);
   transform:scale(1.025);box-shadow:inset 4px 0 0 var(--gold);font-weight:700}
+.line .w{transition:color .25s,opacity .25s}
+body.singing .line.active .w{opacity:.38}
+body.singing .line.active .w.sung{opacity:1;color:#8a4b00}
+body.singing .line.done .w{opacity:.85}
 .stanza-gap{height:.9rem}
 .closing{text-align:center;font-family:"Noto Serif Telugu",serif;font-size:1.5rem;font-weight:700;color:var(--maroon);
   padding:1.6rem 1rem .4rem;line-height:2}
@@ -124,7 +128,8 @@ DATA.forEach((p,pi)=>{
   sec.appendChild(head);
   p.lines.forEach(txt=>{
     if(txt===''){const g=document.createElement('div');g.className='stanza-gap';sec.appendChild(g);return;}
-    const d=document.createElement('div'); d.className='line'; d.textContent=txt;
+    const d=document.createElement('div'); d.className='line'; d.dataset.text=txt;
+    txt.split(/\s+/).forEach((w,wi,arr)=>{const s=document.createElement('span');s.className='w';s.textContent=w;d.appendChild(s);if(wi<arr.length-1)d.appendChild(document.createTextNode(' '));});
     d.dataset.pasuram=p.n; d.title='ఇక్కడి నుంచి పాడండి';
     d.addEventListener('click',()=>startAt(allLines.indexOf(d)));
     sec.appendChild(d); allLines.push(d);
@@ -156,9 +161,22 @@ function lineDone(spoken,line){
   const tailHit=tail.every(t=>st.some(w=>w===t||w.startsWith(t.slice(0,4))));
   return tailHit || hit>=Math.max(2,Math.ceil(lt.length*0.55));
 }
+let sungFloat=0,lastVadTick=0;
+function paintWords(n){
+  if(idx<0)return;
+  const words=allLines[idx].querySelectorAll('.w');
+  words.forEach((w,i)=>w.classList.toggle('sung',i<n));
+}
+function paintFromHeard(){
+  if(idx<0)return;
+  const lt=norm(allLines[idx].dataset.text), st=norm(heard);
+  let n=0;
+  for(const t of lt){ if(st.some(w=>w===t||w.startsWith(t.slice(0,4))||t.startsWith(w.slice(0,4)))) n++; else break; }
+  sungFloat=Math.max(sungFloat,n); paintWords(Math.floor(sungFloat));
+}
 function show(i,scroll=true){
-  idx=i; heard=''; advanceLock=false; voiceStart=0; lastVoice=0;
-  allLines.forEach((el,j)=>{el.classList.toggle('active',j===i);el.classList.toggle('done',j<i);});
+  idx=i; heard=''; advanceLock=false; voiceStart=0; lastVoice=0; sungFloat=0;
+  allLines.forEach((el,j)=>{el.classList.toggle('active',j===i);el.classList.toggle('done',j<i);if(j!==i)el.querySelectorAll('.w.sung').forEach(w=>w.classList.remove('sung'));});
   if(i>=0&&i<allLines.length){
     const el=allLines[i], pn=el.dataset.pasuram;
     nowEl.textContent=(pn==='0'?'తనియన్':'పాశురం '+pn)+'  ·  లైన్ '+(i+1)+' / '+allLines.length;
@@ -185,7 +203,7 @@ function startRecognition(){
       for(let k=e.resultIndex;k<e.results.length;k++) txt+=e.results[k][0].transcript+' ';
       heard=(heard+' '+txt).slice(-600);
       micStatus.textContent='🎤 వింటున్నాను…';
-      if(idx>=0&&lineDone(heard,allLines[idx].textContent)) advance();
+      paintFromHeard(); if(idx>=0&&lineDone(heard,allLines[idx].dataset.text)) advance();
     };
     recog.onerror=e=>{ if(e.error==='not-allowed'||e.error==='service-not-allowed'){recogOK=false;micStatus.textContent='🎤 మైక్ అనుమతి ఇవ్వండి';} };
     recog.onend=()=>{ if(playing&&recog){try{recog.start();}catch(e){}} };
@@ -204,7 +222,10 @@ async function startVAD(){
       analyser.getByteTimeDomainData(buf);
       let sum=0; for(const v of buf){const d=(v-128)/128;sum+=d*d;}
       const rms=Math.sqrt(sum/buf.length), now=Date.now();
-      if(rms>0.045){ if(!voiceStart)voiceStart=now; lastVoice=now; micStatus.textContent='🎤 వింటున్నాను…'; }
+      if(rms>0.045){ if(!voiceStart)voiceStart=now; lastVoice=now; micStatus.textContent='🎤 వింటున్నాను…';
+        if(lastVadTick&&idx>=0){sungFloat=Math.min(allLines[idx].querySelectorAll('.w').length,sungFloat+(now-lastVadTick)/1000*2.1);paintWords(Math.floor(sungFloat));}
+      }
+      lastVadTick=now;
       else if(voiceStart&&now-lastVoice>1500&&now-voiceStart>2200){ voiceStart=0; advance(); }
     },120);
   }catch(e){ if(!recogOK) micStatus.textContent='🎤 మైక్ అనుమతి ఇవ్వండి — లేదా ⏭ నొక్కండి'; }
