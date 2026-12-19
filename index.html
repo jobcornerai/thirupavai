@@ -69,9 +69,10 @@ footer{text-align:center;color:var(--muted);font-size:.88rem;padding:0 1.2rem 2r
   background:transparent;color:#ffeecb;padding:.45rem .8rem;font-weight:600;font-size:.92rem;white-space:nowrap;height:44px}
 .ctl-row button:active{transform:scale(.97)}
 #playBtn{background:var(--gold);color:#3a0a0f;border-color:var(--gold);font-size:1.02rem;font-weight:800;width:100%}
-.tempo{display:flex;align-items:center;gap:.45rem;font-size:.85rem;color:#f3dca6;min-width:0}
-.tempo input{accent-color:var(--gold);flex:1;min-width:60px}
-#tempoVal{display:inline-block;width:3.2em;text-align:left}
+.mic{display:flex;align-items:center;gap:.5rem;font-size:.88rem;color:#f3dca6;min-width:0;white-space:nowrap;overflow:hidden}
+.mic i{flex:0 0 auto;width:11px;height:11px;border-radius:50%;background:#8a6a55}
+body.listening .mic i{background:#e5484d;box-shadow:0 0 0 0 rgba(229,72,77,.6);animation:pulse 1.4s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(229,72,77,0)}100%{box-shadow:0 0 0 0 rgba(229,72,77,0)}}
 .now{text-align:center;font-size:.82rem;color:#f3dca6;margin-top:.45rem;height:1.25em;line-height:1.25em;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 @media(max-width:560px){:root{--line-size:1.22rem} section.pasuram{padding:1.3rem .85rem 1.1rem} .line{padding:.24rem .5rem}}
 </style>
@@ -81,7 +82,7 @@ footer{text-align:center;color:var(--muted);font-size:.88rem;padding:0 1.2rem 2r
   <div class="om">శ్రీమతే రామానుజాయ నమః</div>
   <h1>తిరుప్పావై</h1>
   <div class="sub">శ్రీ ఆండాళ్ అనుగ్రహించిన 30 పాశురాలు</div>
-  <p class="intro">ధనుర్మాసం వేకువన పాడుకోవడానికి — ముందు తనియన్, తరువాత 30 పాశురాలు, అన్నీ తెలుగులో. కింద <b>▶ పాడండి</b> నొక్కితే లైన్ లైన్‌గా హైలైట్ అవుతూ, మీతో పాటు పేజీ కదులుతూ వస్తుంది.</p>
+  <p class="intro">ధనుర్మాసం వేకువన పాడుకోవడానికి — ముందు తనియన్, తరువాత 30 పాశురాలు, అన్నీ తెలుగులో. కింద <b>▶ పాడండి</b> నొక్కి మైక్ అనుమతి ఇస్తే, మీ గొంతు వింటూ — మీరు లైన్ పాడటం పూర్తి చేసినప్పుడే తరువాతి లైన్‌కి కదులుతుంది. వేగం మీద కాదు, మీ గొంతు మీద.</p>
   <button class="today" id="todayBtn" type="button"></button>
 </header>
 <nav class="days" id="dayNav" aria-label="పాశురాలు"></nav>
@@ -97,7 +98,7 @@ footer{text-align:center;color:var(--muted);font-size:.88rem;padding:0 1.2rem 2r
     <button id="nextBtn" type="button" aria-label="Next line">⏭</button>
   </div>
   <div class="ctl-row2">
-    <span class="tempo">వేగం <input id="tempo" type="range" min="2" max="7" step="0.25" value="4" aria-label="Seconds per line"> <span id="tempoVal">4s</span></span>
+    <span class="mic"><i></i><span id="micStatus">🎤 మీ గొంతు వింటూ కదులుతుంది</span></span>
     <button id="fontBtn" type="button" aria-label="Bigger text">అ+</button>
     <button id="shareBtn" type="button">↗ పంచుకోండి</button>
   </div>
@@ -139,13 +140,24 @@ if(today){todayBtn.textContent=`★ ఈరోజు ధనుర్మాసం 
   todayBtn.addEventListener('click',()=>{const el=document.querySelector(`#p${today} .line`); startAt(allLines.indexOf(el));});}
 else{todayBtn.textContent='▶ తనియన్ నుంచి పాడటం మొదలుపెట్టండి'; todayBtn.addEventListener('click',()=>startAt(0));}
 
-let idx=-1, playing=false, timer=null, wakeLock=null;
+let idx=-1, playing=false, wakeLock=null, recog=null, heard='', advanceLock=false;
+let audioCtx=null, analyser=null, micStream=null, vadTimer=null, voiceStart=0, lastVoice=0, recogOK=false;
 const playBtn=document.getElementById('playBtn'), nowEl=document.getElementById('now'), prog=document.getElementById('progBar');
-const tempo=document.getElementById('tempo'), tempoVal=document.getElementById('tempoVal');
-tempo.addEventListener('input',()=>{tempoVal.textContent=tempo.value+'s'; if(playing)schedule();});
+const micStatus=document.getElementById('micStatus');
 async function keepAwake(){try{wakeLock=await navigator.wakeLock.request('screen');}catch(e){}}
+function norm(s){return s.toLowerCase().replace(/[^\u0C00-\u0C7F\s]/g,' ').split(/\s+/).filter(Boolean);}
+function lineDone(spoken,line){
+  const lt=norm(line), st=norm(spoken);
+  if(!lt.length||!st.length) return false;
+  const joined=st.join(' ');
+  let hit=0;
+  for(const t of lt){ if(st.some(w=>w===t||w.startsWith(t.slice(0,4))||t.startsWith(w.slice(0,4)))) hit++; }
+  const tail=lt.slice(-2);
+  const tailHit=tail.every(t=>st.some(w=>w===t||w.startsWith(t.slice(0,4))));
+  return tailHit || hit>=Math.max(2,Math.ceil(lt.length*0.55));
+}
 function show(i,scroll=true){
-  idx=i;
+  idx=i; heard=''; advanceLock=false; voiceStart=0; lastVoice=0;
   allLines.forEach((el,j)=>{el.classList.toggle('active',j===i);el.classList.toggle('done',j<i);});
   if(i>=0&&i<allLines.length){
     const el=allLines[i], pn=el.dataset.pasuram;
@@ -154,19 +166,69 @@ function show(i,scroll=true){
     if(scroll) el.scrollIntoView({behavior:'smooth',block:'center'});
   }
 }
-function schedule(){clearTimeout(timer); if(!playing)return;
-  timer=setTimeout(()=>{ if(idx+1<allLines.length){show(idx+1);schedule();} else stop(true); }, parseFloat(tempo.value)*1000);}
-function startAt(i){document.body.classList.add('singing');playing=true;playBtn.textContent='⏸ ఆపండి';keepAwake();show(i);schedule();}
-function stop(finished=false){playing=false;clearTimeout(timer);playBtn.textContent=finished?'↺ మళ్లీ పాడండి':'▶ పాడండి';
+function advance(){
+  if(!playing||advanceLock) return;
+  advanceLock=true;
+  setTimeout(()=>{
+    if(idx+1<allLines.length){show(idx+1);}
+    else stop(true);
+  },350);
+}
+function startRecognition(){
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){recogOK=false;return;}
+  try{
+    recog=new SR(); recog.lang='te-IN'; recog.continuous=true; recog.interimResults=true;
+    recog.onresult=e=>{
+      recogOK=true;
+      let txt='';
+      for(let k=e.resultIndex;k<e.results.length;k++) txt+=e.results[k][0].transcript+' ';
+      heard=(heard+' '+txt).slice(-600);
+      micStatus.textContent='🎤 వింటున్నాను…';
+      if(idx>=0&&lineDone(heard,allLines[idx].textContent)) advance();
+    };
+    recog.onerror=e=>{ if(e.error==='not-allowed'||e.error==='service-not-allowed'){recogOK=false;micStatus.textContent='🎤 మైక్ అనుమతి ఇవ్వండి';} };
+    recog.onend=()=>{ if(playing&&recog){try{recog.start();}catch(e){}} };
+    recog.start(); recogOK=true;
+  }catch(e){recogOK=false;}
+}
+async function startVAD(){
+  try{
+    micStream=await navigator.mediaDevices.getUserMedia({audio:true});
+    audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+    const src=audioCtx.createMediaStreamSource(micStream);
+    analyser=audioCtx.createAnalyser(); analyser.fftSize=512; src.connect(analyser);
+    const buf=new Uint8Array(analyser.fftSize);
+    vadTimer=setInterval(()=>{
+      if(!playing||recogOK&&heard) return;
+      analyser.getByteTimeDomainData(buf);
+      let sum=0; for(const v of buf){const d=(v-128)/128;sum+=d*d;}
+      const rms=Math.sqrt(sum/buf.length), now=Date.now();
+      if(rms>0.045){ if(!voiceStart)voiceStart=now; lastVoice=now; micStatus.textContent='🎤 వింటున్నాను…'; }
+      else if(voiceStart&&now-lastVoice>1500&&now-voiceStart>2200){ voiceStart=0; advance(); }
+    },120);
+  }catch(e){ if(!recogOK) micStatus.textContent='🎤 మైక్ అనుమతి ఇవ్వండి — లేదా ⏭ నొక్కండి'; }
+}
+function startListening(){document.body.classList.add('listening');micStatus.textContent='🎤 వింటున్నాను… పాడండి';startRecognition();startVAD();}
+function stopListening(){
+  document.body.classList.remove('listening');
+  if(recog){const r=recog;recog=null;try{r.onend=null;r.stop();}catch(e){}}
+  clearInterval(vadTimer);
+  if(micStream){micStream.getTracks().forEach(t=>t.stop());micStream=null;}
+  if(audioCtx){audioCtx.close().catch(()=>{});audioCtx=null;}
+  micStatus.textContent='🎤 మీ గొంతు వింటూ కదులుతుంది';
+}
+function startAt(i){document.body.classList.add('singing');playing=true;playBtn.textContent='⏸ ఆపండి';keepAwake();show(i);startListening();}
+function stop(finished=false){playing=false;stopListening();playBtn.textContent=finished?'↺ మళ్లీ పాడండి':'▶ పాడండి';
   if(finished){nowEl.textContent='ఆండాళ్ తిరువడిగళే శరణం ॥ 🙏';}
   if(wakeLock){wakeLock.release().catch(()=>{});wakeLock=null;}}
 playBtn.addEventListener('click',()=>{
   if(playing){stop();}
   else if(idx<0||idx>=allLines.length-1){startAt(0);}
-  else{document.body.classList.add('singing');playing=true;playBtn.textContent='⏸ ఆపండి';keepAwake();show(idx);schedule();}
+  else{document.body.classList.add('singing');playing=true;playBtn.textContent='⏸ ఆపండి';keepAwake();show(idx);startListening();}
 });
-document.getElementById('nextBtn').addEventListener('click',()=>{if(idx<allLines.length-1){show(idx+1);if(playing)schedule();}});
-document.getElementById('prevBtn').addEventListener('click',()=>{if(idx>0){show(idx-1);if(playing)schedule();}});
+document.getElementById('nextBtn').addEventListener('click',()=>{if(idx<allLines.length-1)show(idx+1);});
+document.getElementById('prevBtn').addEventListener('click',()=>{if(idx>0)show(idx-1);});
 let fontStep=0;
 document.getElementById('fontBtn').addEventListener('click',()=>{
   fontStep=(fontStep+1)%3;
