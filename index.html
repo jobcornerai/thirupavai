@@ -22,15 +22,13 @@ html{scroll-behavior:smooth}
 body{font-family:"Noto Sans Telugu",system-ui,sans-serif;background:var(--cream);color:var(--ink);
   background-image:radial-gradient(circle at 1px 1px, rgba(201,150,46,.16) 1px, transparent 0);background-size:26px 26px}
 header{background:linear-gradient(160deg,var(--maroon) 0%,var(--maroon2) 70%,#7d1a24 100%);color:#ffeecb;
-  text-align:center;padding:3.2rem 1.2rem 2.4rem;position:relative;overflow:hidden}
-header::before,header::after{content:"✿ ✿ ✿";position:absolute;left:0;right:0;color:rgba(232,194,104,.5);letter-spacing:1.2em;font-size:.8rem}
-header::before{top:.9rem} header::after{bottom:.9rem}
-.om{font-size:1rem;color:var(--gold2);letter-spacing:.15em}
-h1{font-family:"Noto Serif Telugu",serif;font-size:clamp(2.6rem,9vw,4.4rem);font-weight:800;line-height:1.15;margin:.4rem 0 .2rem}
+  text-align:center;padding:1.1rem 1rem .95rem;position:relative;overflow:hidden}
+.om{font-size:.82rem;color:var(--gold2);letter-spacing:.15em}
+h1{font-family:"Noto Serif Telugu",serif;font-size:clamp(1.9rem,7vw,2.6rem);font-weight:800;line-height:1.15;margin:.4rem 0 .2rem}
 .sub{font-family:"Noto Serif Telugu",serif;font-size:clamp(1.05rem,4vw,1.35rem);color:#ffd98a}
 .intro{max-width:640px;margin:1rem auto 0;font-size:.98rem;line-height:1.75;color:#f7e3bd}
-.today{display:inline-block;margin-top:1.3rem;background:rgba(255,248,236,.12);border:1px solid rgba(232,194,104,.65);
-  color:#ffe9b8;border-radius:999px;padding:.5rem 1.15rem;font-weight:600;font-size:.95rem;cursor:pointer}
+.today{display:inline-block;margin-top:.7rem;background:rgba(255,248,236,.12);border:1px solid rgba(232,194,104,.65);
+  color:#ffe9b8;border-radius:999px;padding:.38rem .95rem;font-weight:600;font-size:.88rem;cursor:pointer}
 .today:hover{background:rgba(255,248,236,.22)}
 nav.days{position:sticky;top:0;z-index:30;background:rgba(255,248,236,.94);backdrop-filter:blur(8px);
   border-bottom:1px solid #ecd9ae;padding:.55rem .6rem;display:flex;gap:.4rem;overflow-x:auto;scrollbar-width:none}
@@ -86,7 +84,6 @@ body.listening .mic i{background:#e5484d;box-shadow:0 0 0 0 rgba(229,72,77,.6);a
   <div class="om">శ్రీమతే రామానుజాయ నమః</div>
   <h1>తిరుప్పావై</h1>
   <div class="sub">శ్రీ ఆండాళ్ అనుగ్రహించిన 30 పాశురాలు</div>
-  <p class="intro">ధనుర్మాసం వేకువన పాడుకోవడానికి — ముందు తనియన్, తరువాత 30 పాశురాలు, అన్నీ తెలుగులో. కింద <b>▶ పాడండి</b> నొక్కి మైక్ అనుమతి ఇస్తే, మీ గొంతు వింటూ — మీరు లైన్ పాడటం పూర్తి చేసినప్పుడే తరువాతి లైన్‌కి కదులుతుంది. వేగం మీద కాదు, మీ గొంతు మీద.</p>
   <button class="today" id="todayBtn" type="button"></button>
 </header>
 <nav class="days" id="dayNav" aria-label="పాశురాలు"></nav>
