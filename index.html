@@ -59,18 +59,20 @@ body.singing .line.active{opacity:1;background:linear-gradient(90deg,#fbe9bd,#fd
   padding:1.6rem 1rem .4rem;line-height:2}
 footer{text-align:center;color:var(--muted);font-size:.88rem;padding:0 1.2rem 2rem;line-height:1.8}
 .controls{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(.9rem + env(safe-area-inset-bottom));z-index:50;
-  width:min(680px,94vw);background:rgba(58,10,15,.96);color:#ffeecb;border:1px solid rgba(232,194,104,.55);
+  width:min(680px,94vw);background:#3a0a0f;color:#ffeecb;border:1px solid rgba(232,194,104,.55);
   border-radius:20px;padding:.8rem .95rem;box-shadow:0 14px 40px rgba(0,0,0,.35)}
 .progress{height:5px;background:rgba(255,238,203,.22);border-radius:99px;overflow:hidden;margin-bottom:.65rem}
 .progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--gold2));border-radius:99px;transition:width .4s}
-.ctl-row{display:flex;align-items:center;gap:.55rem;flex-wrap:wrap;justify-content:center}
-.ctl-row button{font-family:inherit;cursor:pointer;border-radius:999px;border:1px solid rgba(232,194,104,.6);
-  background:transparent;color:#ffeecb;padding:.5rem .95rem;font-weight:600;font-size:.92rem}
+.ctl-row{display:grid;grid-template-columns:52px 1fr 52px;align-items:center;gap:.55rem}
+.ctl-row2{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:.55rem;margin-top:.55rem}
+.ctl-row button,.ctl-row2 button{font-family:inherit;cursor:pointer;border-radius:999px;border:1px solid rgba(232,194,104,.6);
+  background:transparent;color:#ffeecb;padding:.45rem .8rem;font-weight:600;font-size:.92rem;white-space:nowrap;height:44px}
 .ctl-row button:active{transform:scale(.97)}
-#playBtn{background:var(--gold);color:#3a0a0f;border-color:var(--gold);font-size:1.02rem;padding:.6rem 1.5rem;font-weight:800}
-.tempo{display:flex;align-items:center;gap:.45rem;font-size:.85rem;color:#f3dca6}
-.tempo input{accent-color:var(--gold);width:96px}
-.now{text-align:center;font-size:.85rem;color:#f3dca6;margin-top:.5rem;min-height:1.2em}
+#playBtn{background:var(--gold);color:#3a0a0f;border-color:var(--gold);font-size:1.02rem;font-weight:800;width:100%}
+.tempo{display:flex;align-items:center;gap:.45rem;font-size:.85rem;color:#f3dca6;min-width:0}
+.tempo input{accent-color:var(--gold);flex:1;min-width:60px}
+#tempoVal{display:inline-block;width:3.2em;text-align:left}
+.now{text-align:center;font-size:.82rem;color:#f3dca6;margin-top:.45rem;height:1.25em;line-height:1.25em;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 @media(max-width:560px){:root{--line-size:1.22rem} section.pasuram{padding:1.3rem .85rem 1.1rem} .line{padding:.24rem .5rem}}
 </style>
 </head>
@@ -93,6 +95,8 @@ footer{text-align:center;color:var(--muted);font-size:.88rem;padding:0 1.2rem 2r
     <button id="prevBtn" type="button" aria-label="Previous line">⏮</button>
     <button id="playBtn" type="button">▶ పాడండి</button>
     <button id="nextBtn" type="button" aria-label="Next line">⏭</button>
+  </div>
+  <div class="ctl-row2">
     <span class="tempo">వేగం <input id="tempo" type="range" min="2" max="7" step="0.25" value="4" aria-label="Seconds per line"> <span id="tempoVal">4s</span></span>
     <button id="fontBtn" type="button" aria-label="Bigger text">అ+</button>
     <button id="shareBtn" type="button">↗ పంచుకోండి</button>
