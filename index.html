@@ -46,12 +46,13 @@ section.pasuram.is-today{border-color:var(--gold);box-shadow:0 8px 30px rgba(201
 .p-title{font-family:"Noto Serif Telugu",serif;font-size:1.25rem;font-weight:700;color:var(--maroon)}
 .p-today{color:var(--gold);font-weight:700;font-size:.85rem}
 .line{font-family:"Noto Serif Telugu",serif;font-size:var(--line-size);line-height:1.95;font-weight:500;
-  padding:.28rem .7rem;border-radius:12px;cursor:pointer;transition:background .45s,color .45s,transform .45s,opacity .45s;position:relative}
+  padding:.28rem .7rem;border-radius:12px;cursor:pointer;transition:background .45s,color .45s,transform .5s,opacity .45s,font-size .5s,padding .5s;position:relative;transform-origin:left center}
 .line:hover{background:#fdf1d7}
 body.singing .line{opacity:.42}
 body.singing .line.done{opacity:.75}
 body.singing .line.active{opacity:1;background:linear-gradient(90deg,#fbe9bd,#fdf6e0);color:var(--maroon);
-  transform:scale(1.025);box-shadow:inset 4px 0 0 var(--gold);font-weight:700}
+  transform:scale(1.04);box-shadow:inset 5px 0 0 var(--gold),0 10px 28px rgba(201,150,46,.35);font-weight:800;
+  font-size:calc(var(--line-size)*1.42);line-height:1.65;padding:.7rem .85rem;z-index:2}
 .line .w{transition:color .25s,opacity .25s}
 body.singing .line.active .w{opacity:.38}
 body.singing .line.active .w.sung{opacity:1;color:#8a4b00}
