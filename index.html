@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>తిరుప్పావై — శ్రీ ఆండాళ్ | Thiruppavai in Telugu</title>
+<meta name="description" content="శ్రీ ఆండాళ్ తిరుప్పావై — తనియన్‌తో సహా 30 పాశురాలు తెలుగులో. Sing along line by line during Dhanurmasam / Margazhi.">
+<meta property="og:title" content="తిరుప్పావై — శ్రీ ఆండాళ్">
+<meta property="og:description" content="తనియన్ + 30 పాశురాలు తెలుగులో, పాడుతూ వెళ్లేలా లైన్ లైన్‌గా కదిలే sing-along పేజీ.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Telugu:wght@400;500;600;700;800&family=Noto+Sans+Telugu:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --maroon:#4a0e12; --maroon2:#6d1420; --gold:#c9962e; --gold2:#e8c268;
+  --cream:#fff8ec; --paper:#fffdf7; --ink:#341a12; --muted:#8a6a55;
+  --line-size:1.45rem;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Noto Sans Telugu",system-ui,sans-serif;background:var(--cream);color:var(--ink);
+  background-image:radial-gradient(circle at 1px 1px, rgba(201,150,46,.16) 1px, transparent 0);background-size:26px 26px}
+header{background:linear-gradient(160deg,var(--maroon) 0%,var(--maroon2) 70%,#7d1a24 100%);color:#ffeecb;
+  text-align:center;padding:3.2rem 1.2rem 2.4rem;position:relative;overflow:hidden}
+header::before,header::after{content:"✿ ✿ ✿";position:absolute;left:0;right:0;color:rgba(232,194,104,.5);letter-spacing:1.2em;font-size:.8rem}
+header::before{top:.9rem} header::after{bottom:.9rem}
+.om{font-size:1rem;color:var(--gold2);letter-spacing:.15em}
+h1{font-family:"Noto Serif Telugu",serif;font-size:clamp(2.6rem,9vw,4.4rem);font-weight:800;line-height:1.15;margin:.4rem 0 .2rem}
+.sub{font-family:"Noto Serif Telugu",serif;font-size:clamp(1.05rem,4vw,1.35rem);color:#ffd98a}
+.intro{max-width:640px;margin:1rem auto 0;font-size:.98rem;line-height:1.75;color:#f7e3bd}
+.today{display:inline-block;margin-top:1.3rem;background:rgba(255,248,236,.12);border:1px solid rgba(232,194,104,.65);
+  color:#ffe9b8;border-radius:999px;padding:.5rem 1.15rem;font-weight:600;font-size:.95rem;cursor:pointer}
+.today:hover{background:rgba(255,248,236,.22)}
+nav.days{position:sticky;top:0;z-index:30;background:rgba(255,248,236,.94);backdrop-filter:blur(8px);
+  border-bottom:1px solid #ecd9ae;padding:.55rem .6rem;display:flex;gap:.4rem;overflow-x:auto;scrollbar-width:none}
+nav.days::-webkit-scrollbar{display:none}
+nav.days button{flex:0 0 auto;border:1px solid #e3c98d;background:#fff;color:var(--maroon2);border-radius:999px;
+  padding:.32rem .8rem;font-family:inherit;font-weight:600;font-size:.88rem;cursor:pointer}
+nav.days button.todayBtn{background:var(--maroon2);color:#ffe9b8;border-color:var(--maroon2)}
+main{max-width:780px;margin:0 auto;padding:1.4rem 1rem 9rem}
+section.pasuram{background:var(--paper);border:1px solid #efdcb2;border-radius:20px;padding:1.6rem 1.3rem 1.4rem;
+  margin:0 0 1.4rem;box-shadow:0 6px 24px rgba(74,14,18,.07);scroll-margin-top:64px;position:relative}
+section.pasuram::before{content:"";position:absolute;inset:7px;border:1px solid rgba(201,150,46,.35);border-radius:14px;pointer-events:none}
+section.pasuram.is-today{border-color:var(--gold);box-shadow:0 8px 30px rgba(201,150,46,.35)}
+.p-head{display:flex;align-items:baseline;gap:.7rem;flex-wrap:wrap;margin-bottom:1rem;position:relative}
+.p-num{background:var(--maroon2);color:#ffe9b8;font-weight:700;border-radius:999px;padding:.15rem .75rem;font-size:.9rem}
+.p-title{font-family:"Noto Serif Telugu",serif;font-size:1.25rem;font-weight:700;color:var(--maroon)}
+.p-today{color:var(--gold);font-weight:700;font-size:.85rem}
+.line{font-family:"Noto Serif Telugu",serif;font-size:var(--line-size);line-height:1.95;font-weight:500;
+  padding:.28rem .7rem;border-radius:12px;cursor:pointer;transition:background .45s,color .45s,transform .45s,opacity .45s;position:relative}
+.line:hover{background:#fdf1d7}
+body.singing .line{opacity:.42}
+body.singing .line.done{opacity:.75}
+body.singing .line.active{opacity:1;background:linear-gradient(90deg,#fbe9bd,#fdf6e0);color:var(--maroon);
+  transform:scale(1.025);box-shadow:inset 4px 0 0 var(--gold);font-weight:700}
+.stanza-gap{height:.9rem}
+.closing{text-align:center;font-family:"Noto Serif Telugu",serif;font-size:1.5rem;font-weight:700;color:var(--maroon);
+  padding:1.6rem 1rem .4rem;line-height:2}
+footer{text-align:center;color:var(--muted);font-size:.88rem;padding:0 1.2rem 2rem;line-height:1.8}
+.controls{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(.9rem + env(safe-area-inset-bottom));z-index:50;
+  width:min(680px,94vw);background:rgba(58,10,15,.96);color:#ffeecb;border:1px solid rgba(232,194,104,.55);
+  border-radius:20px;padding:.8rem .95rem;box-shadow:0 14px 40px rgba(0,0,0,.35)}
+.progress{height:5px;background:rgba(255,238,203,.22);border-radius:99px;overflow:hidden;margin-bottom:.65rem}
+.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--gold2));border-radius:99px;transition:width .4s}
+.ctl-row{display:flex;align-items:center;gap:.55rem;flex-wrap:wrap;justify-content:center}
+.ctl-row button{font-family:inherit;cursor:pointer;border-radius:999px;border:1px solid rgba(232,194,104,.6);
+  background:transparent;color:#ffeecb;padding:.5rem .95rem;font-weight:600;font-size:.92rem}
+.ctl-row button:active{transform:scale(.97)}
+#playBtn{background:var(--gold);color:#3a0a0f;border-color:var(--gold);font-size:1.02rem;padding:.6rem 1.5rem;font-weight:800}
+.tempo{display:flex;align-items:center;gap:.45rem;font-size:.85rem;color:#f3dca6}
+.tempo input{accent-color:var(--gold);width:96px}
+.now{text-align:center;font-size:.85rem;color:#f3dca6;margin-top:.5rem;min-height:1.2em}
+@media(max-width:560px){:root{--line-size:1.22rem} section.pasuram{padding:1.3rem .85rem 1.1rem} .line{padding:.24rem .5rem}}
+</style>
+</head>
+<body>
+<header>
+  <div class="om">శ్రీమతే రామానుజాయ నమః</div>
+  <h1>తిరుప్పావై</h1>
+  <div class="sub">శ్రీ ఆండాళ్ అనుగ్రహించిన 30 పాశురాలు</div>
+  <p class="intro">ధనుర్మాసం వేకువన పాడుకోవడానికి — ముందు తనియన్, తరువాత 30 పాశురాలు, అన్నీ తెలుగులో. కింద <b>▶ పాడండి</b> నొక్కితే లైన్ లైన్‌గా హైలైట్ అవుతూ, మీతో పాటు పేజీ కదులుతూ వస్తుంది.</p>
+  <button class="today" id="todayBtn" type="button"></button>
+</header>
+<nav class="days" id="dayNav" aria-label="పాశురాలు"></nav>
+<main id="main"></main>
+<div class="closing">ఆండాళ్ తిరువడిగళే శరణం ॥</div>
+<footer>శ్రీ ఆండాళ్ తిరువడిగళే శరణం<br>ధనుర్మాసం శుభాకాంక్షలు 🙏</footer>
+
+<div class="controls" role="region" aria-label="Sing along controls">
+  <div class="progress"><i id="progBar"></i></div>
+  <div class="ctl-row">
+    <button id="prevBtn" type="button" aria-label="Previous line">⏮</button>
+    <button id="playBtn" type="button">▶ పాడండి</button>
+    <button id="nextBtn" type="button" aria-label="Next line">⏭</button>
+    <span class="tempo">వేగం <input id="tempo" type="range" min="2" max="7" step="0.25" value="4" aria-label="Seconds per line"> <span id="tempoVal">4s</span></span>
+    <button id="fontBtn" type="button" aria-label="Bigger text">అ+</button>
+    <button id="shareBtn" type="button">↗ పంచుకోండి</button>
+  </div>
+  <div class="now" id="now"></div>
+</div>
+
+<script>
+const DATA = [{"n": 0, "title": "తనియన్", "lines": ["నీళా తుంగ స్తనగిరితటీ సుప్తముద్బోధ్య కృష్ణం", "పారార్థ్యం స్వం శ్రుతిశతశిరః సిద్ధమధ్యాపయంతీ |", "స్వోచ్ఛిష్టాయాం స్రజి నిగళితం యా బలాత్కృత్య భుంక్తే", "గోదా తస్యై నమ ఇదమిదం భూయ ఏవాస్తు భూయః ||", "", "అన్న వయల్ పుదువై యాండాళ్ అరంగర్కు", "పన్ను తిరుప్పావై ప్పల్ పదియం, ఇన్నిశైయాల్", "పాడిక్కొడుత్తాళ్ నఱ్పామాలై,", "పూమాలై శూడిక్కొడుత్తాళై చ్చొల్లు,", "", "శూడిక్కొడుత్త శుడర్కొడియే తొల్పావై,", "పాడియరుళవల్ల పల్వళైయాయ్, నాడి నీ", "వేంగడవఱ్కెన్నై విది యెన్ఱ ఇమ్మాట్రం,", "నాన్ కడవా వణ్ణమే నల్కు."]}, {"n": 1, "title": "మార్గళిత్ తింగళ్", "lines": ["మార్గళి’త్ తింగళ్ మదినిఱైంద నన్నాళాల్ ,", "నీరాడ ప్పోదువీర్ పోదుమినో నేరిళై’యీర్ ,", "శీర్ మల్గుమాయ్పాడి శెల్వచ్చిఱుమీర్గాళ్ ,", "కూర్ వేల్ కొడుందొళి’లన్ నందగోపన్ కుమరన్ ,", "ఏరార్న్ద కణ్ణి యశోదై యిళం శింగం ,", "కార్మేని చ్చెంగణ్ కదిర్ మతియంబోల్ ముగత్తాన్,", "నారాయణనే నమక్కే పఱై తరువాన్ ,", "పారోర్ పుగళ’ ప్పడిందేలోరెంబావాయ్ || 1 ||"]}, {"n": 2, "title": "వైయత్తు వాళ్వీర్గాళ్", "lines": ["వైయత్తు వాళ్’వీర్గాళ్ నాముం నం పావైక్కు,", "శెయ్యుం కిరిశైగళ్ కేళీరో, పాఱ్కడలుళ్", "పైయ త్తుయిన్ఱ పరమ నడిపాడి,", "నెయ్యుణ్ణోం పాలుణ్ణోం నాట్కాలే నీరాడి,", "మైయిట్టెళు’తోం మలరిట్టు నాం ముడియోం,", "శెయ్యాదన శెయ్యోం తీక్కుఱళై చెన్ఱోదోం,", "ఐయముం పిచ్చైయుమాందనైయుం కైకాట్టి,", "ఉయ్యుమాఱెణ్ణి ఉగందేలోరెంబావాయ్ || 2 ||"]}, {"n": 3, "title": "ఓంగి యులగళంద", "lines": ["ఓంగి యులగళంద ఉత్తమన్ పేర్ పాడి,", "నాంగళ్ నం పావైక్కుచ్చాట్రి నీరాడినాల్,", "తీంగిన్ఱి నాడెల్లాం తింగళ్ ముమ్మారి పెయ్దు,", "ఓంగు పెరుం శెన్నెలూడు కయలుగళ,", "పూంగువళైప్పోదిల్ ప్పొఱివండు కణ్పడుప్ప,", "తేంగాదే పుక్కిరుందు శీర్త ములైపట్రి వాంగ,", "క్కుడం నిఱైక్కుం వళ్ళల్ పెరుం పశుక్కళ్,", "నీంగాద శెల్వం నిఱైందేలోరెంబావాయ్ || 3 ||"]}, {"n": 4, "title": "ఆళి మళై క్కణ్ణా", "lines": ["ఆళి’మళై’ క్కణ్ణా ఒన్ఱు నీ కైకరవేల్,", "ఆళి’యుళ్ పుక్కు ముగందు కొడార్తేఱి,", "ఊళి’ ముదల్వనురువంబోల్ మెయ్ కఱుత్తు,", "పాళి’యందోళుడై ప్పఱ్బనాబన్ కైయిల్,", "ఆళి’పోల్ మిన్ని వలంబురిపోల్ నిన్ఱతిర్న్దు,", "తాళా’దే శార్ఙ్గముదైత్త శరమళై’ పోల్,", "వాళ’ వులకినిల్ పెయ్దిడాయ్, నాంగళుం", "మార్కళి’ నీరాడ మగిళ్’న్దేలోరెంబావాయ్ || 4 ||"]}, {"n": 5, "title": "మాయనై మన్ను", "lines": ["మాయనై మన్ను వడమదురై మైందనై,", "తూయ పెరునీర్ యమునై త్తుఱైవనై,", "ఆయర్ కులత్తినిల్ తోన్ఱుం అణి విళక్కై,", "తాయై క్కుడల్ విళక్కం శెయ్ద దామోదరనై,", "తూయోమాయ్ వందు నాం తూమలర్ తూవిత్తొళు’దు,", "వాయినాల్ పాడి మనత్తినాల్ శిందిక్క,", "పోయ పిళై’యుం పుగుదరువా నిన్ఱనవుం,", "తీయినిల్ తూశాగుం శెప్పేలోరెంబావాయ్ || 5 ||"]}, {"n": 6, "title": "పుళ్ళుం శిలంబిన కాణ్", "lines": ["పుళ్ళుం శిలంబిన కాణ్ పుళ్ళరైయన్ కోయిలిల్,", "వెళ్ళై విళిశంగిన్ పేరరవం కేట్టిలైయో ?", "పిళ్ళాయ్ ఎళు’న్దిరాయ్ పేయ్ ములై నంజుండు,", "కళ్ళచ్చగడం కలక్కళి’య క్కాలోచ్చి,", "వెళ్ళత్తరవిల్ తుయిలమర్న్ద విత్తినై,", "ఉళ్ళత్తుక్కొండు మునివర్గళుం యోగిగళుం,", "మెళ్ళవెళు’న్దు అరియెన్ఱ పేరరవం,", "ఉళ్ళం పుగుందు కుళిర్న్దేలోరెంబావాయ్ || 6 ||"]}, {"n": 7, "title": "కీశు కీశెన్ఱు", "lines": ["కీశు కీశెన్ఱెంగుం ఆనైచ్చాత్తన్,", "కలందు పేశిన పేచ్చరవం కేట్టిలైయో పేయ్ ప్పెణ్ణే,", "కాశుం పిఱప్పుం కలకలప్ప కైపేర్తు,", "వాశ నఱుంకుళ’లాయిచ్చియర్, మత్తినాల్", "ఓశై ప్పడుత్త త్తయిరరవం కేట్టిలైయో,", "నాయగ ప్పెణ్పిళ్ళాయ్ నారాయణన్ మూర్తి,", "కేశవనై ప్పాడవుం నీ కేట్టే కిడత్తియో,", "దేశముడైయాయ్ తిఱవేలోరెంబావాయ్ || 7 ||"]}, {"n": 8, "title": "కీళ్వానం వెళ్ళెన్ఱు", "lines": ["కీళ్’వానం వెళ్ళెన్ఱు ఎరుమై శిఱువీడు,", "మేయ్వాన్ పరందన కాణ్ మిక్కుళ్ళ పిళ్ళైగళుం,", "పోవాన్ పోగిన్ఱారై ప్పోగామల్ కాత్తు,", "ఉన్నైక్కూవువాన్ వందు నిన్ఱోం, కోదుగలముడైయ", "పావాయ్ ఎళు’న్దిరాయ్ పాడిప్పఱై కొండు,", "మావాయ్ పిళందానై మల్లరై మాట్టియ,", "దేవాదిదేవనై శెన్ఱు నాం శేవిత్తాల్,", "ఆవావెన్ఱారాయ్న్దరుళేలోరెంబావాయ్ || 8 ||"]}, {"n": 9, "title": "తూమణిమాడత్తు", "lines": ["తూమణిమాడత్తు చ్చుట్రుం విళక్కెరియ,", "తూపం కమళ’ త్తుయిలణై మేల్ కణ్వళరుం,", "మామాన్ మగళే మణిక్కదవం తాళ్ తిఱవాయ్,", "మామీర్ అవళై ఎళుప్పీరో, ఉన్ మగళ్ తాన్", "ఊమైయో ? అన్ఱి చ్చెవిడో, అనందలో ?,", "ఏమ ప్పెరుందుయిల్ మందిరప్పట్టాళో ?,", "మామాయన్ మాదవన్ వైకుందన్ ఎన్ఱెన్ఱు,", "నామం పలవుం నవిన్ఱేలోరెంబావాయ్ || 9 ||"]}, {"n": 10, "title": "నోట్రు చ్చువర్క్కం", "lines": ["నోట్రు చ్చువర్క్కం పుగుగిన్ఱ అమ్మనాయ్,", "మాట్రముం తారారో వాశల్ తిఱవాదార్,", "నాట్ర త్తుళా’య్ ముడి నారాయణన్, నమ్మాల్", "పోట్ర ప్పఱై తరుం పుణ్ణియనాల్,", "పండొరునాళ్ కూట్రత్తిన్ వాయ్ వీళ్’న్ద కుంబకరణనుం,", "తోట్రుమునక్కే పెరుందుయిల్ తాన్ తందానో ?,", "ఆట్ర వనందలుడైయాయ్ అరుంగలమే,", "తేట్రమాయ్ వందు తిఱవేలోరెంబావాయ్ || 10 ||"]}, {"n": 11, "title": "కట్రుక్కఱవై", "lines": ["కట్రుక్కఱవై క్కణంగళ్ పలకఱందు,", "శెట్రార్ తిఱలళి’య చ్చెన్ఱు శెరుచ్చెయ్యుం,", "కుట్రమొన్ఱిల్లాద కోవలర్ తం పొఱ్కొడియే,", "పుట్రరవల్గుల్ పునమయిలే పోదరాయ్,", "శుట్రత్తు తోళి’మారెల్లారుం వందు, నిన్", "ముట్రం పుగుందు ముగిల్ వణ్ణన్ పేర్ పాడ,", "శిట్రాదే పేశాదే శెల్వ ప్పెండాట్టి,", "నీ ఎట్రుక్కుఱంగుం పొరుళేలోరెంబావాయ్ || 11 ||"]}, {"n": 12, "title": "కనైత్తిళం కట్రెరుమై", "lines": ["కనైత్తిళం కట్రెరుమై కన్ఱుక్కిఱంగి,", "నినైత్తు ములై వళి’యే నిన్ఱు పాల్ శోర,", "ననైత్తిల్లం శేఱాక్కుం నఱ్చెల్వన్ తంగాయ్,", "పనిత్తలై వీళ’ నిన్ వాశఱ్ కడై పట్రి,", "శినత్తినాల్ తెన్నిలంగై క్కోమానై చ్చెట్ర,", "మనత్తుక్కినియానై ప్పాడవుం నీ వాయ్ తిఱవాయ్,", "ఇనిత్తానెళు’న్దిరాయ్ ఈదెన్న పేరుఱక్కం,", "అనైత్తిల్లత్తారు మఱిందేలోరెంబావాయ్ || 12 ||"]}, {"n": 13, "title": "పుళ్ళిన్ వాయ్ కీండానై", "lines": ["పుళ్ళిన్ వాయ్ కీండానై ప్పొల్లా వరక్కనై", "క్కిళ్ళి క్కళైందానై క్కీర్తిమై పాడిప్పోయ్,", "పిళ్ళైగళెల్లారుం పావైక్కళంబుక్కార్,", "వెళ్ళి యెళు’న్దు వియాళ’ముఱంగిట్రు,", "పుళ్ళుం శిలంబిన కాణ్! పోదరిక్కణ్ణినాయ్,", "కుళ్ళక్కుళిర క్కుడైందు నీరాడాదే,", "పళ్ళిక్కిడత్తియో పావాయ్! నీ నన్నాళాల్,", "కళ్ళం తవిర్న్దు కలందేలోరెంబావాయ్ || 13 ||"]}, {"n": 14, "title": "ఉంగళ్ పుళైక్కడై", "lines": ["ఉంగళ్ పుళై’క్కడై త్తోట్టత్తు వావియుళ్,", "శెంగళు’ నీర్ వాయ్ నెగిళ్’న్దు అంబల్ వాయ్ కూంబిన కాణ్,", "శెంగల్ పొడి క్కూఱై వెణ్బల్ తవత్తవర్,", "తంగళ్ తిరుక్కోయిల్ శంగిడువాన్ పోగిన్ఱార్,", "ఎంగళై మున్నం ఎళు’ప్పువాన్ వాయ్ పేశుం,", "నంగాయ్ ఎళు’న్దిరాయ్ నాణాదాయ్ నావుడైయాయ్,", "శంగొడు శక్కరమేందుం తడక్కైయన్,", "పంగయక్కణ్ణానై ప్పాడేలోరెంబావాయ్ || 14 ||"]}, {"n": 15, "title": "ఎల్లే ఇళంకిళియే", "lines": ["ఎల్లే! ఇళంకిళియే ఇన్నముఱంగుదియో,", "శిల్లెన్ఱళై’యేన్మిన్ నంగైమీర్ పోదరుగిన్ఱేన్,", "వల్లై ఉన్ కట్టురైగళ్ పండే యున్ వాయఱిదుం,", "వల్లీర్గళ్ నీంగళే నానేదానాయిడుగ,", "ఒల్లై నీ పోదాయ్ ఉనక్కెన్న వేఱుడైయై,", "ఎల్లారుం పోందారో? పోందార్ పోందెణ్ణిక్కొళ్,", "వల్లానై కొన్ఱానై మాట్రారై మాట్రళి’క్క", "వల్లానై, మాయానై పాడేలోరెంబావాయ్ || 15 ||"]}, {"n": 16, "title": "నాయగనాయ్ నిన్ఱ", "lines": ["నాయగనాయ్ నిన్ఱ నందగోపనుడైయ", "కోయిల్ కాప్పానే, కొడిత్తోన్ఱుం తోరణ", "వాయిల్ కాప్పానే, మణిక్కదవం తాళ్ తిఱవాయ్,", "ఆయర్ శిఱుమియరోముక్కు, అఱైపఱై", "మాయన్ మణివణ్ణన్ నెన్నలే వాయ్ నేర్న్దాన్,", "తూయోమాయ్ వందోం తుయిలెళ’ప్పాడువాన్,", "వాయాల్ మున్నమున్నం మాట్రాదే అమ్మా, నీ", "నేయ నిలైక్కదవం నీక్కేలోరెంబావాయ్ || 16 ||"]}, {"n": 17, "title": "అంబరమే తణ్ణీరే", "lines": ["అంబరమే తణ్ణీరే శోఱే అఱం శెయ్యుం,", "ఎంబెరుమాన్ నందగోపాలా ఎళు’న్దిరాయ్,", "కొంబనార్క్కెల్లాం కొళుందే కుల విళక్కే,", "ఎంబెరుమాట్టి యశోదాయ్ అఱివుఱాయ్,", "అంబరమూడఱుత్తు ఓంగి ఉలగళంద,", "ఉంబర్ కోమానే! ఉఱంగాదెళు’న్దిరాయ్,", "శెం పొఱ్కళ’లడి చ్చెల్వా బలదేవా,", "ఉంబియుం నీయుముఱంగేలోరెంబావాయ్ || 17 ||"]}, {"n": 18, "title": "ఉందు మద గళిట్రన్", "lines": ["ఉందు మద గళిట్రనోడాద తోళ్వలియన్,", "నందగోపాలన్ మరుమగళే! నప్పిన్నాయ్!,", "గందం కమళు’ం కుళ’లీ కడైతిఱవాయ్,", "వందు ఎంగుం కోళి’ యళై’త్తన కాణ్, మాదవి", "పందల్ మేల్ పల్కాల్ కుయిలినంగళ్ కూవిన కాణ్,", "పందార్ విరలి ఉన్ మైత్తునన్ పేర్ పాడ,", "శెందామరై క్కైయాల్ శీరార్ వళైయొళిప్ప,", "వందు తిఱవాయ్ మగిళ్’న్దేలోరెంబావాయ్ || 18 ||"]}, {"n": 19, "title": "కుత్తు విళక్కెరియ", "lines": ["కుత్తు విళక్కెరియ క్కోట్టుక్కాల్ కట్టిల్ మేల్,", "మెత్తెన్ఱ పంచశయనత్తిన్ మేలేఱి,", "కొత్తలర్ పూంగుళ’ల్ నప్పిన్నై కొంగైమేల్,", "వైత్తు క్కిడంద మలర్ మార్ పా వాయ్ తిఱవాయ్,", "మైత్తడం కణ్ణినాయ్ నీయున్ మణాళనై,", "ఎత్తనై పోదుం తుయిలెళ’వొట్టాయ్ కాణ్,", "ఎత్తనైయేలుం పిరివాట్ర గిల్లైయాల్,", "తత్తువమన్ఱు తగవేలోరెంబావాయ్ || 19 ||"]}, {"n": 20, "title": "ముప్పత్తు మూవర్", "lines": ["ముప్పత్తు మూవరమరర్కు మున్ శెన్ఱు,", "కప్పం తవిర్కుం కలియే తుయిలెళా’య్,", "శెప్పముడైయాయ్ తిఱలుడైయాయ్, శెట్రార్కు", "వెప్పం కొడుక్కుం విమలా తుయిలెళా’య్,", "శెప్పన్న మెన్ములై శెవ్వాయి శిఱుమరుంగుల్,", "నప్పిన్నై నంగాయ్ తిరువే తుయిలెళా’య్,", "ఉక్కముం తట్టొళియుం తందున్ మణాళనై,", "ఇప్పోదే యెమ్మై నీరాట్టేలోరెంబావాయ్ || 20 ||"]}, {"n": 21, "title": "ఏట్ర కలంగళ్", "lines": ["ఏట్ర కలంగళ్ ఎదిర్పొంగి మీదళిప్ప,", "మాట్రాదే పాల్ శొరియుం వళ్ళల్ పెరుం పశుక్కళ్,", "ఆట్రప్పడైత్తాన్ మగనే అఱివుఱాయ్,", "ఊట్రముడైయాయ్ పెరియాయ్, ఉలగినిల్", "తోట్రమాయ్ నిన్ఱ శుడరే తుయిలెళా’య్,", "మాట్రారునక్కు వలితొలైందు ఉన్ వాశఱ్కణ్,", "ఆట్రాదు వందు ఉన్నడి పణియుమాపోలే,", "పోట్రియాం వందోం పుగళ్’న్దేలోరెంబావాయ్ || 21 ||"]}, {"n": 22, "title": "అంగణ్ మా ఞాలత్తు", "lines": ["అంగణ్ మా ఞాలత్తరశర్, అభిమాన", "బంగమాయ్ వందు నిన్ పళ్ళిక్కట్టిఱ్కీళే’,", "శంగమిరుప్పార్ పోల్ వందు తలైప్పెయ్దోం,", "కింకిణి వాయ్చ్చెయ్ద తామరై ప్పూప్పోలే,", "శెంగణ్ శిఱుచ్చిఱిదే యెమ్మేల్ విళి’యావో,", "తింగళుమాదిత్తియను మెళు’న్దాఱ్పోల్,", "అంగణిరండుంకొండు ఎంగళ్ మేల్ నోక్కుదియేల్,", "ఎంగళ్ మేల్ శాపమిళి’న్దేలోరెంబావాయ్ || 22 ||"]}, {"n": 23, "title": "మారిమలై ముళైఞ్జిల్", "lines": ["మారిమలై ముళై’ఞ్జిల్ మన్ని క్కిడందుఱంగుం,", "శీరియ శింగమఱివుట్రు త్తీవిళి’త్తు,", "వేరి మయిర్ప్పొంగ వెప్పాడుం పేర్న్దుఉదఱి,", "మూరి నిమిర్న్దు ముళ’ంగి ప్పుఱప్పట్టు,", "పోదరుమా పోలే నీ పూవైప్పూవణ్ణా, ఉన్", "కోయిల్ నిన్ఱు ఇంగనే పోందరుళి, కోప్పుడైయ", "శీరియ శింగాశనత్తిరుందు, యాం వంద", "కారియమారాయ్న్దరుళేలోరెంబావాయ్ || 23 ||"]}, {"n": 24, "title": "అన్ఱు ఇవ్వులగమళందాయ్", "lines": ["అన్ఱు ఇవ్వులగమళందాయ్ అడిపోట్రి,", "శెన్ఱంగుత్ తెన్నిలంగై శెట్రాయ్ తిఱల్ పోట్రి,", "పొన్ఱ చ్చగడముదైత్తాయ్ పుగళ్’ పోట్రి,", "కన్ఱు కుణిలా వెఱిందాయ్ కళ’ల్ పోట్రి,", "కున్ఱు కుడైయాయ్ ఎడుత్తాయ్ గుణం పోట్రి,", "వెన్ఱు పగై కెడుక్కుం నిన్కైయిల్ వేల్ పోట్రి,", "ఎన్ఱెన్ఱున్ శేవగమే యేత్తి ప్పఱై కొళ్వాన్,", "ఇన్ఱు యాం వందోం ఇరందేలోరెంబావాయ్ || 24 ||"]}, {"n": 25, "title": "ఒరుత్తి మగనాయ్", "lines": ["ఒరుత్తి మగనాయ్ ప్పిఱందు, ఓరిరవిల్", "ఒరుత్తి మగనాయ్ ఒళిత్తు వళర,", "తరిక్కిలానాగిత్తాన్ తీంగు నినైంద,", "కరుత్తై ప్పిళై’ప్పిత్తు క్కంజన్ వయిట్రిల్,", "నెరుప్పెన్న నిన్ఱ నెడుమాలే, ఉన్నై", "అరుత్తిత్తు వందోం పఱై తరుదియాగిల్,", "తిరుత్తక్క శెల్వముం శేవగముం యాంపాడి,", "వరుత్తముం తీర్న్దు మగిళ్’న్దేలోరెంబావాయ్ || 25 ||"]}, {"n": 26, "title": "మాలే మణివణ్ణా", "lines": ["మాలే ! మణివణ్ణా ! మార్గళి’ నీరాడువాన్,", "మేలైయార్ శెయ్వనగళ్ వేండువన కేట్టియేల్,", "ఞాలత్తైయెల్లాం నడుంగ మురల్వన,", "పాలన్న వణ్ణత్తు ఉన్ పాంచజన్నియమే,", "పోల్వన శంగంగళ్ పోయ్ప్పాడుడైయనవే,", "శాలప్పెరుం పఱైయే పల్లాండిశైప్పారే,", "కోల విళక్కే కొడియే వితానమే,", "ఆలినిలైయాయ్ అరుళేలోరెంబావాయ్ || 26 ||"]}, {"n": 27, "title": "కూడారై వెల్లుం", "lines": ["కూడారై వెల్లుం శీర్ గోవిందా, ఉన్ తన్నై", "పాడి పఱై కొండు యాం పెఱు శమ్మానం,", "నాడు పుగళుం పరిశినాల్ నన్ఱాగ,", "శూడగమే తోళ్ వళైయే తోడే శెవిప్పూవే,", "పాడగమే ఎన్ఱనైయ పల్గలనుం యామణివోం,", "ఆడై యుడుప్పోం అదన్ పిన్నే పాఱ్శోఱు,", "మూడ నెయ్ పెయ్దు ముళ’ంగై వళి’వార,", "కూడియిరుందు కుళిర్న్దేలోరెంబావాయ్ || 27 ||"]}, {"n": 28, "title": "కఱవైగళ్ పిన్ శెన్ఱు", "lines": ["కఱవైగళ్ పిన్ శెన్ఱు కానం శేర్న్దుణ్బోం,", "అఱివొన్ఱు మిల్లాద వాయ్క్కులత్తు, ఉంతన్నై", "పిఱవి పెరుందనై ప్పుణ్ణియుం యాముడైయోం,", "కుఱై ఒన్ఱుమిల్లాద గోవిందా, ఉన్ తన్నోడు", "ఉఱవేల్ నమక్కు ఇంగొళి’క్క ఒళి’యాదు,", "అఱియాద పిళ్ళైగళోం అన్బినాల్, ఉన్ తన్నై", "శిఱుపేరళై’త్తనవుం శీఱి యరుళాదే,", "ఇఱైవా! నీ తారాయ్ పఱై యేలోరెంబావాయ్ || 28 ||"]}, {"n": 29, "title": "శిట్రం శిఱు కాలే", "lines": ["శిట్రం శిఱు కాలే వందున్నై శేవిత్తు, ఉన్", "పోట్రామరై అడియే పోట్రుం పొరుళ్ కేళాయ్,", "పెట్రం మేయ్త్తుణ్ణుం కులత్తిల్ పిఱందు, నీ", "కుట్రేవల్ ఎంగళై కొళ్ళామల్ పోగాదు,", "ఇట్రై పఱై కొళ్వానన్ఱు కాణ్ గోవిందా,", "ఎట్రైక్కుం ఏళ్’ ఏళ్’ పిఱవిక్కుం, ఉన్ తన్నోడు", "ఉట్రోమే యావోం ఉనక్కే నాం ఆట్చెయ్వోం,", "మట్రై నం కామంగళ్ మాట్రేలోరెంబావాయ్ || 29 ||"]}, {"n": 30, "title": "వంగక్కడల్ కడైంద", "lines": ["వంగక్కడల్ కడైంద మాదవనై కేశవనై,", "తింగళ్ తిరుముగత్తు చ్చెయిళై’యార్ శెన్ఱిఱైంజి,", "అంగప్పఱై కొండవాట్రై, అణిపుదువై", "పైంగమలత్ తణ్తెరియల్ పట్టర్ పిరాన్ కోదై శొన్న,", "శంగ త్తమిళ్’ మాలై ముప్పదుం తప్పామే,", "ఇంగు ఇప్పరిశుఱైప్పార్ ఈరిరండు మాల్వరైత్తోళ్,", "శెంగన్ తిరుముగత్తు చ్చెల్వ త్తిరుమాలాల్,", "ఎంగుం తిరువరుళ్ పెట్రు ఇన్బుఱువరెంబావాయ్ || 30 ||"]}];
+const main=document.getElementById('main'), nav=document.getElementById('dayNav');
+let allLines=[];
+function todayPasuram(){
+  const now=new Date(); let start=new Date(now.getFullYear(),11,16);
+  if(now<start) start=new Date(now.getFullYear()-1,11,16);
+  const day=Math.floor((now-start)/86400000)+1;
+  return (day>=1&&day<=30)?day:null;
+}
+const today=todayPasuram();
+DATA.forEach((p,pi)=>{
+  const sec=document.createElement('section'); sec.className='pasuram'; sec.id='p'+p.n;
+  if(p.n===today) sec.classList.add('is-today');
+  const head=document.createElement('div'); head.className='p-head';
+  head.innerHTML=`<span class="p-num">${p.n===0?'తనియన్':'పాశురం '+p.n}</span><span class="p-title">${p.title}</span>`+(p.n===today?'<span class="p-today">★ ఈరోజు పాశురం</span>':'');
+  sec.appendChild(head);
+  p.lines.forEach(txt=>{
+    if(txt===''){const g=document.createElement('div');g.className='stanza-gap';sec.appendChild(g);return;}
+    const d=document.createElement('div'); d.className='line'; d.textContent=txt;
+    d.dataset.pasuram=p.n; d.title='ఇక్కడి నుంచి పాడండి';
+    d.addEventListener('click',()=>startAt(allLines.indexOf(d)));
+    sec.appendChild(d); allLines.push(d);
+  });
+  main.appendChild(sec);
+  const b=document.createElement('button'); b.type='button';
+  b.textContent=p.n===0?'తనియన్':p.n; if(p.n===today)b.className='todayBtn';
+  b.addEventListener('click',()=>document.getElementById('p'+p.n).scrollIntoView({behavior:'smooth'}));
+  nav.appendChild(b);
+});
+const todayBtn=document.getElementById('todayBtn');
+if(today){todayBtn.textContent=`★ ఈరోజు ధనుర్మాసం ${today}వ రోజు — పాశురం ${today} పాడండి`;
+  todayBtn.addEventListener('click',()=>{const el=document.querySelector(`#p${today} .line`); startAt(allLines.indexOf(el));});}
+else{todayBtn.textContent='▶ తనియన్ నుంచి పాడటం మొదలుపెట్టండి'; todayBtn.addEventListener('click',()=>startAt(0));}
+
+let idx=-1, playing=false, timer=null, wakeLock=null;
+const playBtn=document.getElementById('playBtn'), nowEl=document.getElementById('now'), prog=document.getElementById('progBar');
+const tempo=document.getElementById('tempo'), tempoVal=document.getElementById('tempoVal');
+tempo.addEventListener('input',()=>{tempoVal.textContent=tempo.value+'s'; if(playing)schedule();});
+async function keepAwake(){try{wakeLock=await navigator.wakeLock.request('screen');}catch(e){}}
+function show(i,scroll=true){
+  idx=i;
+  allLines.forEach((el,j)=>{el.classList.toggle('active',j===i);el.classList.toggle('done',j<i);});
+  if(i>=0&&i<allLines.length){
+    const el=allLines[i], pn=el.dataset.pasuram;
+    nowEl.textContent=(pn==='0'?'తనియన్':'పాశురం '+pn)+'  ·  లైన్ '+(i+1)+' / '+allLines.length;
+    prog.style.width=((i+1)/allLines.length*100)+'%';
+    if(scroll) el.scrollIntoView({behavior:'smooth',block:'center'});
+  }
+}
+function schedule(){clearTimeout(timer); if(!playing)return;
+  timer=setTimeout(()=>{ if(idx+1<allLines.length){show(idx+1);schedule();} else stop(true); }, parseFloat(tempo.value)*1000);}
+function startAt(i){document.body.classList.add('singing');playing=true;playBtn.textContent='⏸ ఆపండి';keepAwake();show(i);schedule();}
+function stop(finished=false){playing=false;clearTimeout(timer);playBtn.textContent=finished?'↺ మళ్లీ పాడండి':'▶ పాడండి';
+  if(finished){nowEl.textContent='ఆండాళ్ తిరువడిగళే శరణం ॥ 🙏';}
+  if(wakeLock){wakeLock.release().catch(()=>{});wakeLock=null;}}
+playBtn.addEventListener('click',()=>{
+  if(playing){stop();}
+  else if(idx<0||idx>=allLines.length-1){startAt(0);}
+  else{document.body.classList.add('singing');playing=true;playBtn.textContent='⏸ ఆపండి';keepAwake();show(idx);schedule();}
+});
+document.getElementById('nextBtn').addEventListener('click',()=>{if(idx<allLines.length-1){show(idx+1);if(playing)schedule();}});
+document.getElementById('prevBtn').addEventListener('click',()=>{if(idx>0){show(idx-1);if(playing)schedule();}});
+let fontStep=0;
+document.getElementById('fontBtn').addEventListener('click',()=>{
+  fontStep=(fontStep+1)%3;
+  document.documentElement.style.setProperty('--line-size',['1.45rem','1.7rem','2rem'][fontStep]);
+  if(idx>=0) show(idx);
+});
+document.getElementById('shareBtn').addEventListener('click',async()=>{
+  const data={title:'తిరుప్పావై — శ్రీ ఆండాళ్',text:'తిరుప్పావై తెలుగులో — తనియన్ + 30 పాశురాలు, పాడుతూ వెళ్లే sing-along పేజీ 🙏',url:location.href};
+  if(navigator.share){try{await navigator.share(data);}catch(e){}}
+  else{try{await navigator.clipboard.writeText(location.href);nowEl.textContent='లింక్ కాపీ అయింది ✓';}catch(e){nowEl.textContent=location.href;}}
+});
+document.addEventListener('keydown',e=>{
+  if(e.code==='Space'&&e.target.tagName!=='INPUT'&&e.target.tagName!=='BUTTON'){e.preventDefault();playBtn.click();}
+  if(e.key==='ArrowRight')document.getElementById('nextBtn').click();
+  if(e.key==='ArrowLeft')document.getElementById('prevBtn').click();
+});
+</script>
+</body>
+</html>
