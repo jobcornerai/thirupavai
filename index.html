@@ -85,6 +85,15 @@ body.listening .mic i{background:#e5484d;box-shadow:0 0 0 0 rgba(229,72,77,.6);a
 @keyframes pulse{70%{box-shadow:0 0 0 9px rgba(229,72,77,0)}100%{box-shadow:0 0 0 0 rgba(229,72,77,0)}}
 .now{text-align:center;font-size:.82rem;color:#f3dca6;margin-top:.45rem;height:1.25em;line-height:1.25em;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 @media(max-width:560px){:root{--line-size:1.22rem} section.pasuram{padding:1.3rem .85rem 1.1rem} .line{padding:.24rem .5rem}}
+
+.controls{padding:.45rem .6rem calc(.45rem + env(safe-area-inset-bottom))}
+.ctl-row{grid-template-columns:44px 1fr 44px auto;gap:.45rem}
+.controls button{height:42px}
+.speed{display:flex;align-items:center;gap:.3rem}
+.speed button{width:36px;height:42px;font-size:1.2rem}
+#speedVal{min-width:2.7em;text-align:center;color:#ffe9b8;font-weight:800;font-size:.95rem}
+.progress{height:3px;margin-bottom:.45rem}
+main{padding-bottom:6.5rem}
 </style>
 </head>
 <body>
@@ -105,13 +114,9 @@ body.listening .mic i{background:#e5484d;box-shadow:0 0 0 0 rgba(229,72,77,.6);a
     <button id="prevBtn" type="button" aria-label="Previous line">⏮</button>
     <button id="playBtn" type="button">▶ పాడండి</button>
     <button id="nextBtn" type="button" aria-label="Next line">⏭</button>
+    <span class="speed"><button id="speedMinus" type="button" aria-label="Slower">−</button><span id="speedVal">1.0×</span><button id="speedPlus" type="button" aria-label="Faster">+</button></span>
   </div>
-  <div class="ctl-row2">
-    <span class="speed"><label for="speed">వేగం</label><button id="speedMinus" type="button" aria-label="Slower">−</button><input id="speed" type="range" min="5" max="40" step="1" value="10" aria-label="Speed"><button id="speedPlus" type="button" aria-label="Faster">+</button><span id="speedVal">1.0×</span></span>
-    <button id="fontBtn" type="button" aria-label="Bigger text">అ+</button>
-    <button id="shareBtn" type="button">↗ పంచుకోండి</button>
-  </div>
-  <div class="now" id="now"></div>
+  <div class="now" id="now" hidden></div>
 </div>
 
 <script>
@@ -208,7 +213,7 @@ function advance(){
   },250);
 }
 let speed=1, lineTimer=null, lineStart=0, lineDur=3000, elapsedBefore=0;
-const speedEl=document.getElementById('speed'), speedVal=document.getElementById('speedVal');
+const speedVal=document.getElementById('speedVal');
 function lineDurationMs(){
   const words=allLines[idx]?allLines[idx].querySelectorAll('.w').length:5;
   return Math.min(6500,Math.max(2400,1600+words*420))/speed;
@@ -226,13 +231,9 @@ function scheduleLine(keepProgress=false){
     if(p>=1){clearInterval(lineTimer);advance();}
   },80);
 }
-speedEl.addEventListener('input',()=>{
-  speed=speedEl.value/10; speedVal.textContent=speed.toFixed(1)+'×';
-  if(playing) scheduleLine(true);
-});
-function bumpSpeed(d){speedEl.value=Math.min(40,Math.max(5,+speedEl.value+d));speedEl.dispatchEvent(new Event('input'));}
-document.getElementById('speedMinus').addEventListener('click',()=>bumpSpeed(-2));
-document.getElementById('speedPlus').addEventListener('click',()=>bumpSpeed(2));
+function bumpSpeed(d){speed=Math.min(4,Math.max(0.5,Math.round((speed+d)*10)/10));speedVal.textContent=speed.toFixed(1)+'×';if(playing)scheduleLine(true);}
+document.getElementById('speedMinus').addEventListener('click',()=>bumpSpeed(-0.2));
+document.getElementById('speedPlus').addEventListener('click',()=>bumpSpeed(0.2));
 function startListening(){scheduleLine();}
 function stopListening(){clearInterval(lineTimer);}
 function startAt(i){document.body.classList.add('singing');playing=true;playBtn.textContent='⏸ ఆపండి';keepAwake();show(i);startListening();}
@@ -246,17 +247,6 @@ playBtn.addEventListener('click',()=>{
 });
 document.getElementById('nextBtn').addEventListener('click',()=>{if(idx<allLines.length-1)show(idx+1);});
 document.getElementById('prevBtn').addEventListener('click',()=>{if(idx>0)show(idx-1);});
-let fontStep=0;
-document.getElementById('fontBtn').addEventListener('click',()=>{
-  fontStep=(fontStep+1)%3;
-  document.documentElement.style.setProperty('--line-size',['1.45rem','1.7rem','2rem'][fontStep]);
-  if(idx>=0) show(idx);
-});
-document.getElementById('shareBtn').addEventListener('click',async()=>{
-  const data={title:'తిరుప్పావై — శ్రీ ఆండాళ్',text:'తిరుప్పావై తెలుగులో — తనియన్ + 30 పాశురాలు, పాడుతూ వెళ్లే sing-along పేజీ 🙏',url:location.href};
-  if(navigator.share){try{await navigator.share(data);}catch(e){}}
-  else{try{await navigator.clipboard.writeText(location.href);nowEl.textContent='లింక్ కాపీ అయింది ✓';}catch(e){nowEl.textContent=location.href;}}
-});
 document.addEventListener('keydown',e=>{
   if(e.code==='Space'&&e.target.tagName!=='INPUT'&&e.target.tagName!=='BUTTON'){e.preventDefault();playBtn.click();}
   if(e.key==='ArrowRight')document.getElementById('nextBtn').click();
