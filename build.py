@@ -125,7 +125,7 @@ else{todayBtn.textContent='▶ మొదటి నుంచి పాడండ�
 # replace old DATA/SECTIONS + rendering up to voice logic
 pat = re.compile(r"const (?:DATA|SECTIONS) = .*?\n(?=let idx=-1)", re.S)
 new = "const SECTIONS = " + json.dumps(sections, ensure_ascii=False) + ";\n" + render_js.strip() + "\n"
-html2, n = pat.subn(new, html, count=1)
+html2, n = pat.subn(lambda m: new, html, count=1)
 assert n == 1, "render block not found"
 html = html2
 
